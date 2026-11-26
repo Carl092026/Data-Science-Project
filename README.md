@@ -66,8 +66,8 @@ Large files are saved as `.csv.gz` (compressed). `pd.read_csv` reads them direct
 ## Setup
 
 1. Clone the repository (in VS Code: *Clone Git Repository*, or `git clone https://github.com/Carl092026/data-science-project`).
-2. Install the libraries: `pip install -r requirements.txt`
-3. Open your own notebook in `notebooks/` and run the setup cell: it loads `CONFIG` from `src/config.py`.
+2. Use Python 3.13 and create a virtual environment: `python3.13 -m venv .venv`. Activate it, then install the libraries: `python -m pip install -r requirements.txt`.
+3. In VS Code, select `.venv` as the notebook kernel. Open your own notebook in `notebooks/` and run the setup cell: it loads `CONFIG` from `src/config.py`.
 
 Person A only: download the data once from the repository root with `python src/download_data.py`. Test it first with `--limit 20`. If it stops or Yahoo blocks requests, run it again: it skips tickers already downloaded.
 
