@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Project additions ---
+# OS files
+.DS_Store
+Thumbs.db
+
+# Per-ticker download cache (combined files in data/raw/ ARE committed)
+data/raw/_cache/
