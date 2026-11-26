@@ -42,8 +42,10 @@ data/
   raw/         original downloaded data; only person A changes these files
   processed/   outputs of each notebook, used as input by the next one
   sample/      10-stock sample for prototyping before the full download is ready
+  fake/        random data with the real columns, so every notebook runs before any download
 src/
-  config.py          CONFIG: every date, threshold, seed and feature list (only A changes it)
+  config.py          CONFIG, plus raw_dir() and processed_file(): pick full data, else sample, else fake
+  make_fake_data.py  regenerates data/fake/
   download_data.py   downloads all raw data (person A runs it once)
 notebooks/     one notebook per person
 docs/          project specification
@@ -62,6 +64,18 @@ data/raw/*  ->  A  ->  processed/events_clean.csv.gz
 ```
 
 Large files are saved as `.csv.gz` (compressed). `pd.read_csv` reads them directly.
+
+### Which data your notebook uses
+
+Each notebook loads its data through `raw_dir()` and `processed_file()` from `src/config.py`.
+They take the best data that exists and print which one:
+
+1. **Full data** (`data/raw/`, `data/processed/`): the only data for results.
+2. **10-stock sample** (`data/sample/`): real data on 10 stocks, for building and checking code.
+3. **Fake data** (`data/fake/`): random numbers with the real columns, so every notebook runs
+   from day one, even before the download and before the previous notebook has saved its output.
+
+Never put a number computed on the sample or on fake data in the report or the slides.
 
 ## Setup
 

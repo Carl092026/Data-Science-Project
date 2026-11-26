@@ -10,6 +10,10 @@ In a notebook (VS Code or Jupyter, started from notebooks/):
     from config import CONFIG
 In Colab, with the repository as the working folder, use sys.path.append("src").
 
+Which data a notebook uses is picked by raw_dir() and processed_file() below:
+the full download if it exists, else the 10-stock sample, else the fake data
+from make_fake_data.py. So every notebook runs before the download is done.
+
 Only person A changes this file; ask A for a new setting.
 """
 
@@ -24,6 +28,7 @@ CONFIG = dict(
     raw=ROOT / "data" / "raw",
     processed=ROOT / "data" / "processed",
     sample=ROOT / "data" / "sample",
+    fake=ROOT / "data" / "fake",
     figures=ROOT / "report" / "figures",
 
     # Block A: which targets we study and how they are cleaned
@@ -59,3 +64,54 @@ CONFIG = dict(
     periods={"early": (2020, 2022), "late": (2023, 2025)},
     k_range=range(2, 7),                     # k-means: numbers of clusters to try
 )
+
+
+# ---------------------------------------------------------------------------
+# Which data to use: full download, then the 10-stock sample, then fake data
+# ---------------------------------------------------------------------------
+_ORDER = ["raw", "sample", "fake"]
+
+
+def raw_dir(source="auto"):
+    """Folder with universe, events_raw, splits and prices.
+
+    source="auto" takes the first that exists: full download, 10-stock sample,
+    fake data. Pass "raw", "sample" or "fake" to force one.
+    """
+    order = _ORDER if source == "auto" else [source]
+    for name in order:
+        folder = CONFIG[name]
+        if (folder / "events_raw.csv.gz").exists():
+            _say(name, folder)
+            return folder
+    raise FileNotFoundError(
+        f"No data in {', '.join(order)} yet. Run: python src/make_fake_data.py "
+        "(fake data for testing code), or build the sample / full download.")
+
+
+def processed_file(filename, source="auto"):
+    """Path of an output file of an earlier notebook, e.g. "events_clean.csv.gz".
+
+    Uses data/processed/ once the earlier notebook has saved it there; until
+    then the fake version, so every notebook can run on its own.
+    """
+    real = CONFIG["processed"] / filename
+    if source in ("auto", "processed") and real.exists():
+        print(f"Using {filename} from data/processed/.")
+        return real
+    fake = CONFIG["fake"] / filename
+    if source in ("auto", "fake") and fake.exists():
+        _say("fake", fake)
+        return fake
+    raise FileNotFoundError(f"{filename} is not in data/processed/ yet, and no fake version exists. "
+                            "Run: python src/make_fake_data.py")
+
+
+def _say(name, path):
+    if name == "fake":
+        print(f"*** USING FAKE DATA ({path}). Random numbers: fine for testing code, "
+              "never for results. ***")
+    elif name == "sample":
+        print(f"Using the 10-stock SAMPLE ({path}): for building code, not for results.")
+    else:
+        print(f"Using the FULL data ({path}).")
