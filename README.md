@@ -43,11 +43,13 @@ data/
   processed/   outputs of each notebook, used as input by the next one
   sample/      10-stock sample for prototyping before the full download is ready
 src/
+  config.py          CONFIG: every date, threshold, seed and feature list (only A changes it)
   download_data.py   downloads all raw data (person A runs it once)
 notebooks/     one notebook per person
 docs/          project specification
 report/
   figures/     every chart saved from the notebooks, for the report and slides
+slides/        the 5-minute presentation
 ```
 
 ### Data flow between notebooks
@@ -65,7 +67,7 @@ Large files are saved as `.csv.gz` (compressed). `pd.read_csv` reads them direct
 
 1. Clone the repository (in VS Code: *Clone Git Repository*, or `git clone https://github.com/Carl092026/data-science-project`).
 2. Install the libraries: `pip install -r requirements.txt`
-3. Open your own notebook in `notebooks/` and run the loading cell.
+3. Open your own notebook in `notebooks/` and run the setup cell: it loads `CONFIG` from `src/config.py`.
 
 Person A only: download the data once from the repository root with `python src/download_data.py`. Test it first with `--limit 20`. If it stops or Yahoo blocks requests, run it again: it skips tickers already downloaded.
 
