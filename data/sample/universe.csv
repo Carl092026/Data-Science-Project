@@ -1,0 +1,11 @@
+Ticker,Name,Sector,SubIndustry,SectorETF
+AMZN,Amazon,Consumer Discretionary,Broadline Retail,XLY
+AAPL,Apple Inc.,Information Technology,"Technology Hardware, Storage & Peripherals",XLK
+CAT,Caterpillar Inc.,Industrials,Construction Machinery & Heavy Transportation Equipment,XLI
+KO,Coca-Cola Company (The),Consumer Staples,Soft Drinks & Non-alcoholic Beverages,XLP
+XOM,ExxonMobil,Energy,Integrated Oil & Gas,XLE
+JPM,JPMorgan Chase,Financials,Diversified Banks,XLF
+NEE,NextEra Energy,Utilities,Multi-Utilities,XLU
+NVDA,Nvidia,Information Technology,Semiconductors,XLK
+SMCI,Supermicro,Information Technology,"Technology Hardware, Storage & Peripherals",XLK
+UNH,UnitedHealth Group,Health Care,Managed Health Care,XLV
