@@ -34,7 +34,11 @@ CONFIG = dict(
         "BUY": ["outperform", "overweight", "buy", "positive", "accumulate", "add"],
         "HOLD": ["hold", "neutral", "equal", "perform", "weight", "in-line", "mixed", "peer"],
     },
-    firm_aliases={},                         # name variant -> one name; fill after value_counts()
+    firm_aliases={                           # spelling variants in Yahoo's feed (Jan 2021), checked with value_counts()
+        "Deutsche bank": "Deutsche Bank",
+        "KeyBanc": "Keybanc",
+        "ScotiaBank": "Scotiabank",
+        },
     ratio_bounds=(0.3, 3.0),                 # target / last close outside this range is flagged
     gap_min_median=3,                        # feed-gap flag: stocks with >= 3 events a quarter
 
