@@ -17,10 +17,10 @@ The full plan is in [`docs/project_specification_v2.pdf`](docs/project_specifica
 
 ## Data
 
-| Source | What | How |
-|---|---|---|
-| Yahoo Finance (via `yfinance`) | Analyst ratings and price targets, daily prices, stock splits | `src/download_data.py` |
-| Wikipedia, "List of S&P 500 companies" | Stock universe and GICS sectors | `src/download_data.py` |
+| Source                                 | What                                                          | How                    |
+| -------------------------------------- | ------------------------------------------------------------- | ---------------------- |
+| Yahoo Finance (via `yfinance`)         | Analyst ratings and price targets, daily prices, stock splits | `src/download_data.py` |
+| Wikipedia, "List of S&P 500 companies" | Stock universe and GICS sectors                               | `src/download_data.py` |
 
 **Licensing:** Yahoo's data is for personal, non-commercial use only. **Keep this repository private** and don't publish the data anywhere else.
 
@@ -28,12 +28,12 @@ The full plan is in [`docs/project_specification_v2.pdf`](docs/project_specifica
 
 Each person owns one part end to end: the code, the presentation part and 3–4 report pages.
 
-| Person | Name | Notebook | Owns | Report pages |
-|---|---|---|---|---|
-| A | _(name)_ | `A_data_preparation.ipynb` | Download, cleaning, rating map, split correction, gap flags | Business & data understanding, data preparation, limitations |
-| B | _(name)_ | `B_accuracy_timing.ipynb` | Outcomes (hit, days to hit, excess return), timing curves, EDA | Accuracy and timing (question a) |
-| C | _(name)_ | `C_prediction_models.ipynb` | Stock/market features, classifier comparison, tuning, evaluation | Modelling and evaluation |
-| D | _(name)_ | `D_bank_trust_persistence.ipynb` | Bank features, bank scores, k-means of banks, persistence | Bank trust, persistence, reflection (questions b, c) |
+| Person | Name                    | Notebook                         | Owns                                                             | Report pages                                                 |
+| ------ | ----------------------- | -------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------ |
+| A      | Philip Matern           | `A_data_preparation.ipynb`       | Download, cleaning, rating map, split correction, gap flags      | Business & data understanding, data preparation, limitations |
+| B      | Nikita Zaplavskyi       | `B_accuracy_timing.ipynb`        | Outcomes (hit, days to hit, excess return), timing curves, EDA   | Accuracy and timing (question a)                             |
+| C      | Carl Schmidt-Didlaukies | `C_prediction_models.ipynb`      | Stock/market features, classifier comparison, tuning, evaluation | Modelling and evaluation                                     |
+| D      | Nicolas Lorenz          | `D_bank_trust_persistence.ipynb` | Bank features, bank scores, k-means of banks, persistence        | Bank trust, persistence, reflection (questions b, c)         |
 
 ## Repository structure
 
@@ -65,7 +65,7 @@ Large files are saved as `.csv.gz` (compressed). `pd.read_csv` reads them direct
 
 ## Setup
 
-1. Clone the repository (in VS Code: *Clone Git Repository*, or `git clone https://github.com/Carl092026/data-science-project`).
+1. Clone the repository (in VS Code: _Clone Git Repository_, or `git clone https://github.com/Carl092026/data-science-project`).
 2. Use Python 3.13 and create a virtual environment: `python3.13 -m venv .venv`. Activate it, then install the libraries: `python -m pip install -r requirements.txt`.
 3. In VS Code, select `.venv` as the notebook kernel. Open your own notebook in `notebooks/` and run the setup cell: it loads `CONFIG` from `src/config.py`.
 
@@ -73,7 +73,7 @@ Person A only: download the data once from the repository root with `python src/
 
 ## Working rules
 
-- **Pull before you start, push when you finish** (VS Code: *Sync Changes*).
+- **Pull before you start, push when you finish** (VS Code: _Sync Changes_).
 - **Only edit your own notebook.** Two people editing the same `.ipynb` causes merge conflicts that are hard to fix.
 - **Only person A changes `data/raw/`.** Nobody else re-downloads.
 - **Each notebook reads its inputs from and writes its outputs to `data/processed/`.**
@@ -83,13 +83,13 @@ Person A only: download the data once from the repository root with `python src/
 
 ## Timeline
 
-| When | Milestone |
-|---|---|
-| Thu 26 Nov | Pitch to the professor |
-| Fri 27 – Sun 29 Nov | Full data downloaded and cleaned; B, C, D prototype on the sample |
-| Mon 30 Nov – Wed 2 Dec | Outcomes and features on the full data; first hit-rate tables |
-| Thu 3 – Mon 7 Dec | Model comparison, bank scores, clustering, persistence. **Results frozen Mon 7 Dec** |
-| Tue 8 Dec – presentation | 5-minute deck and Q&A rehearsal (last sessions: 10–11 Dec) |
+| When                            | Milestone                                                                                                  |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Thu 26 Nov                      | Pitch to the professor                                                                                     |
+| Fri 27 – Sun 29 Nov             | Full data downloaded and cleaned; B, C, D prototype on the sample                                          |
+| Mon 30 Nov – Wed 2 Dec          | Outcomes and features on the full data; first hit-rate tables                                              |
+| Thu 3 – Mon 7 Dec               | Model comparison, bank scores, clustering, persistence. **Results frozen Mon 7 Dec**                       |
+| Tue 8 Dec – presentation        | 5-minute deck and Q&A rehearsal (last sessions: 10–11 Dec)                                                 |
 | By **Sun 20 Dec, midnight AOE** | Robustness checks, report (PDF) and final notebook submitted to Harshita.Montag@klu.org, all members in CC |
 
 **Submission note:** the guide asks for a single Python file or notebook. Plan: merge the four notebooks into `final_submission.ipynb` in the last week.
