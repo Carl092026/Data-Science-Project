@@ -32,7 +32,7 @@ import yfinance as yf
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 CACHE = RAW / "_cache"
-PRICE_START = "2019-06-01"  # 12-month momentum and 60-day volatility exist for Jan 2020 targets
+PRICE_START = "2018-12-01"  # 252 trading days before Jan 2020 targets, so 12-month momentum exists (was 2019-06-01)
 
 SECTOR_ETF = {
     "Information Technology": "XLK", "Financials": "XLF", "Health Care": "XLV",
